@@ -45,7 +45,7 @@ image = image.uv_sync(
     groups=["deploy"],
     frozen=True,
     extra_options="--no-dev --inexact",
-    uv_version="0.13.8",
+    uv_version="0.14.0",
     env={"UV_PROJECT_ENVIRONMENT": "/app/.venv"},
 )
 app = modal.App(APP_NAME)

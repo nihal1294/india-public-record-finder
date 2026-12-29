@@ -165,7 +165,7 @@ form. The sample does not search automatically.
 ## Container and deployment smoke checks
 
 The `Dockerfile` builds the browser application with Node 26 and packages it
-with CPython 3.14.10, Wolfi system libraries, the fictional snapshot, and the
+with CPython 3.14.11, Wolfi system libraries, the fictional snapshot, and the
 pinned model. It runs as a non-root user and starts the read-only
 `record-finder serve` entrypoint.
 
