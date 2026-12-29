@@ -4,13 +4,13 @@ FROM node:26-bookworm-slim AS web-build
 WORKDIR /workspace
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/package.json
-RUN npm install --global pnpm@12.5.1 && pnpm install --frozen-lockfile
+RUN npm install --global pnpm@12.31.0 && pnpm install --frozen-lockfile
 COPY apps/web apps/web
 RUN pnpm --dir apps/web build
 
-FROM ghcr.io/astral-sh/uv:0.13.8 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
-FROM cgr.dev/chainguard/wolfi-base@sha256:1f6b749929164c3d9e7cad0289254f39b2ba51e1dddaeb0fa57532ea03f2db31 AS python-base
+FROM cgr.dev/chainguard/wolfi-base@sha256:046a67617955321254c25dcffa15f1e0d237249e244286edebf0e3a4ea526a22 AS python-base
 USER root
 RUN apk upgrade --no-cache && apk add --no-cache \
     ca-certificates-bundle libstdc++ libgomp openssl-3.6-libssl \
@@ -21,8 +21,8 @@ FROM python-base AS python-build
 RUN apk add --no-cache build-base bzip2-dev coreutils curl expat-dev gnutar libffi-dev \
     mpdecimal-dev ncurses-dev openssl-3.6-dev pkgconf readline-dev sqlite-dev xz xz-dev \
     zlib-dev zstd-dev
-ENV PYTHON_VERSION=3.14.10 \
-    PYTHON_SHA256=de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032
+ENV PYTHON_VERSION=3.14.11 \
+    PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335
 RUN set -eux; \
     curl -fsSL --retry 3 -o /tmp/python.tar.xz "https://www.python.org/ftp/python/${PYTHON_VERSION}/Python-${PYTHON_VERSION}.tar.xz"; \
     echo "${PYTHON_SHA256}  /tmp/python.tar.xz" | sha256sum -c -; \

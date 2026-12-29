@@ -1,5 +1,6 @@
 """Release-candidate contracts that do not require a container engine."""
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -11,13 +12,14 @@ def test_container_recipe_uses_only_the_read_only_service_surface() -> None:
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
 
     assert "FROM node:26-bookworm-slim AS web-build" in dockerfile
-    assert "RUN npm install --global pnpm@12.5.1 && pnpm install --frozen-lockfile" in dockerfile
+    package_manager = json.loads((ROOT / "package.json").read_text())["packageManager"]
+    assert f"npm install --global {package_manager} && pnpm install --frozen-lockfile" in dockerfile
     assert "AS python-base" in dockerfile
     assert "FROM python-runtime AS service-build" in dockerfile
     assert "FROM python-runtime AS runtime" in dockerfile
-    assert "PYTHON_VERSION=3.14.10" in dockerfile
+    assert "PYTHON_VERSION=3.14.11" in dockerfile
     assert (
-        "PYTHON_SHA256=de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032"
+        "PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
         in dockerfile
     )
     assert "sha256sum -c -" in dockerfile
